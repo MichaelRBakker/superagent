@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Task Manager</h1>
+      <p class="lede">A small accessible task manager — add, complete, and remove tasks.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Your Tasks</h2>
+
+      <form id="task-form" class="task-form" aria-describedby="form-desc">
+        <p id="form-desc" class="sr-only">Type a task description and press Add to save it.</p>
+        <label for="task-input" class="sr-only">New task</label>
+        <input id="task-input" name="task" type="text" inputmode="text" autocomplete="off" placeholder="Add a new task" required>
+        <button type="submit" class="btn">Add Task</button>
+      </form>
+
+      <div class="list-controls">
+        <button id="clear-completed" class="btn ghost">Clear completed</button>
+        <div id="counts" aria-live="polite" class="counts">0 tasks</div>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite" aria-label="Task list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Built with semantic HTML, responsive CSS, and vanilla JavaScript.</small>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
